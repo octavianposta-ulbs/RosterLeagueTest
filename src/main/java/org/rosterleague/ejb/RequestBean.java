@@ -364,6 +364,31 @@ public class RequestBean implements Request, Serializable {
     }
 
     @Override
+    public Player findPlayerById(String id) {
+        logger.info("findPlayerById");
+        try {
+            return em.find(Player.class, id);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    @Override
+    public void updatePlayer(String id, String name, String position, double salary, List<String> addresses){
+        logger.info("updatePlayer");
+        try {
+            Player player = findPlayerById(id);
+            player.setName(name);
+            player.setPosition(position);
+            player.setSalary(salary);
+            player.setAddresses(addresses);
+            em.merge(player);
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    @Override
     public List<LeagueDetails> getLeaguesOfPlayer(String playerId) {
         logger.info("getLeaguesOfPlayer");
         List<LeagueDetails> detailsList = new ArrayList<>();

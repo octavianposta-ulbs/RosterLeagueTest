@@ -11,6 +11,10 @@
  */
 package org.rosterleague.common;
 
+import org.rosterleague.entities.Player;
+import org.rosterleague.entities.Team;
+
+import java.util.Collection;
 import java.util.List;
 
 
@@ -22,6 +26,10 @@ public interface Request {
     void createPlayer(String id, String name, String position, double salary);
 
     void createTeamInLeague(TeamDetails teamDetails, String leagueId);
+
+    Player findPlayerById(String playerId);
+
+    void updatePlayer(String id, String name, String position, double salary, List<String> addresses);
 
     void dropPlayer(String playerId, String teamId);
 

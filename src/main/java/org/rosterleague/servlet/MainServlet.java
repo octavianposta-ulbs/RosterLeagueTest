@@ -1,6 +1,7 @@
 package org.rosterleague.servlet;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.inject.Inject;
@@ -134,10 +135,14 @@ public class MainServlet extends HttpServlet {
             ejbRequest.addPlayer("P25", "T5");
 
             // Players, Team T9
+            List<String> addressesP30 = List.of(new String[]{"New Delhi", "London", "New York"});
             ejbRequest.createPlayer("P30", "Lakshme Singh", "downhill", 450.00);
+            ejbRequest.updatePlayer("P30", "Lakshme Singh", "downhill", 450.00, addressesP30);
             ejbRequest.addPlayer("P30", "T9");
 
+            List<String> addressesP31 = List.of(new String[]{"Rome", "Paris"});
             ejbRequest.createPlayer("P31", "Mariela Prieto", "freestyle", 420.00);
+            ejbRequest.updatePlayer("P31", "Mariela Prieto", "freestyle", 420.00,addressesP31);
             ejbRequest.addPlayer("P31", "T9");
 
             // Players, Team T10
